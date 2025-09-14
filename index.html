@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Optimus_MD | Darlington Tech Projects</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #0f172a; color: #f1f5f9; line-height: 1.6; }
+
+    header {
+      background: #1e293b;
+      padding: 1rem;
+      text-align: center;
+      font-size: 1.6rem;
+      color: #38bdf8;
+      font-weight: bold;
+    }
+    header span {
+      display: block;
+      font-size: 1rem;
+      color: #cbd5e1;
+      margin-top: 0.3rem;
+      font-style: italic;
+    }
+
+    #appIcon {
+      display: inline-block;
+      font-size: 1.8rem;
+      margin-right: 8px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    @keyframes bounceSpin {
+      0% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.2) rotate(15deg); }
+      50% { transform: scale(1.1) rotate(-15deg); }
+      75% { transform: scale(1.2) rotate(15deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .animate-icon { animation: bounceSpin 0.8s ease; }
+
+    #runtime {
+      font-style: italic;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-top: 5px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      background: #0f172a;
+      padding: 0.8rem;
+    }
+    nav a, nav button {
+      color: #f1f5f9;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s, background 0.3s;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    nav a:hover, nav button:hover { color: #38bdf8; }
+
+    .container { padding: 2rem; max-width: 1200px; margin: auto; }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 1rem;
+      transition: transform 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      position: relative;
+    }
+    .card:hover { transform: scale(1.05); }
+    .card h3 { color: #38bdf8; margin-bottom: 0.5rem; }
+    .card p { font-size: 0.9rem; color: #cbd5e1; }
+    .card a {
+      display: inline-block;
+      margin-top: 0.8rem;
+      padding: 0.5rem 1rem;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+    .card a:hover { background: #0ea5e9; }
+    .edit-btn, .delete-btn {
+      position: absolute;
+      top: 10px;
+      padding: 4px 8px;
+      font-size: 0.8rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .edit-btn { right: 50px; background: #0ea5e9; color: #fff; }
+    .edit-btn:hover { background: #0284c7; }
+    .delete-btn { right: 10px; background: #dc2626; color: #fff; }
+    .delete-btn:hover { background: #b91c1c; }
+
+    .form-box {
+      background: #1e293b;
+      padding: 1rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .form-box h3 { color: #38bdf8; margin-bottom: 1rem; }
+    .form-box input, .form-box textarea {
+      width: 100%;
+      margin-bottom: 1rem;
+      padding: 0.5rem;
+      border: none;
+      border-radius: 6px;
+    }
+    .form-box button {
+      background: #38bdf8;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-right: 0.5rem;
+    }
+    .form-box button:hover { background: #0ea5e9; }
+
+    .hidden { display: none; }
+
+    footer {
+      margin-top: 2rem;
+      padding: 1rem;
+      background: #1e293b;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    #adminPanel {
+      background: #0f172a;
+      padding: 1rem;
+      border: 2px solid #38bdf8;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+    }
+    #adminPanel h2 { color: #38bdf8; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <span id="appIcon">⚡</span> Optimus_MD  
+    <span>Powered by Darlington Tech</span>
+    <div id="runtime"></div>
+  </header>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="#admin">Admin</a>
+    <!-- New Buttons -->
+    <button onclick="openProjects()">📂 Open Projects</button>
+    <button onclick="openAdmin()">🔑 Open Admin</button>
+  </nav>
+
+  <div class="container">
+    <!-- Admin Panel -->
+    <section id="admin" class="hidden">
+      <div id="adminLogin">
+        <h2>🔐 Admin Login</h2>
+        <input type="password" id="adminPass" placeholder="Enter Password" />
+        <button onclick="loginAdmin()">Login</button>
+      </div>
+
+      <div id="adminPanel" class="hidden">
+        <h2>⚙️ Admin Panel</h2>
+        
+        <div class="form-box">
+          <h3>➕ Add / Edit Project</h3>
+          <input type="text" id="projectTitle" placeholder="Project Title" />
+          <textarea id="projectDesc" rows="3" placeholder="Project Description"></textarea>
+          <input type="text" id="projectLink" placeholder="Project Link (URL)" />
+          <button onclick="saveProject()">Save Project</button>
+        </div>
+
+        <div class="form-box">
+          <h3>👨‍💻 Edit About Me</h3>
+          <textarea id="aboutText" rows="4"></textarea>
+          <button onclick="saveAbout()">Save About</button>
+        </div>
+
+        <div class="form-box">
+          <h3>📩 Edit Contact Info</h3>
+          <input type="text" id="contactEmail" placeholder="Email" />
+          <input type="text" id="contactPhone" placeholder="Phone" />
+          <button onclick="saveContact()">Save Contact</button>
+        </div>
+
+        <div class="form-box">
+          <h3>💾 Backup & Restore</h3>
+          <button onclick="exportData()">⬇️ Export JSON</button>
+          <input type="file" id="importFile" accept="application/json" onchange="importData(event)" />
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>🚀 Featured Projects</h2>
+      <div class="projects" id="projectsList"></div>
+    </section>
+
+    <section id="about" style="margin-top: 2rem;">
+      <h2>👨‍💻 About Me</h2>
+      <p id="aboutContent"></p>
+    </section>
+
+    <section id="contact" style="margin-top: 2rem;">
+      <h2>📩 Contact</h2>
+      <p>Email: <a id="contactEmailDisplay" href="#"></a></p>
+      <p>Phone: <span id="contactPhoneDisplay"></span></p>
+    </section>
+  </div>
+
+  <footer>
+    © 2025 Optimus_MD by Darlington Tech — All Rights Reserved.
+  </footer>
+
+  <script>
+    let projects = [];
+    let aboutText = "";
+    let contactEmail = "";
+    let contactPhone = "";
+    let editIndex = null;
+    const ADMIN_PASSWORD = "optimus123";
+
+    const appIcon = document.getElementById("appIcon");
+    const appStartTime = Date.now();
+
+    appIcon.addEventListener("click", () => {
+      appIcon.classList.add("animate-icon");
+      setTimeout(() => appIcon.classList.remove("animate-icon"), 800);
+
+      const adminSection = document.getElementById("admin");
+      adminSection.classList.remove("hidden");
+      adminSection.scrollIntoView({ behavior: "smooth" });
+
+      setTimeout(() => {
+        const passInput = document.getElementById("adminPass");
+        if (passInput) passInput.focus();
+      }, 500);
+    });
+
+    function updateRuntime() {
+      const now = new Date();
+      const uptimeMs = Date.now() - appStartTime;
+      const secs = Math.floor(uptimeMs / 1000) % 60;
+      const mins = Math.floor(uptimeMs / (1000 * 60)) % 60;
+      const hrs = Math.floor(uptimeMs / (1000 * 60 * 60));
+
+      document.getElementById("runtime").innerText =
+        `⏱ ${now.toLocaleTimeString()} | Uptime: ${hrs}h ${mins}m ${secs}s`;
+    }
+    setInterval(updateRuntime, 1000);
+    updateRuntime();
+
+    function openProjects() {
+      document.getElementById("projects").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function openAdmin() {
+      const adminSection = document.getElementById("admin");
+      adminSection.classList.remove("hidden");
+      adminSection.scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => {
+        const passInput = document.getElementById("adminPass");
+        if (passInput) passInput.focus();
+      }, 500);
+    }
+
+    function loadData() {
+      const savedProjects = localStorage.getItem("projects");
+      const savedAbout = localStorage.getItem("aboutText");
+      const savedEmail = localStorage.getItem("contactEmail");
+      const savedPhone = localStorage.getItem("contactPhone");
+
+      projects = savedProjects ? JSON.parse(savedProjects) : [
+        { title: "Portfolio Website", desc: "A modern responsive portfolio showcasing my skills.", link: "#" },
+        { title: "Optimus_MD Web App", desc: "A JavaScript-powered app for managing projects online.", link: "#" },
+        { title: "Cybersecurity Tools", desc: "Scripts and guides for ethical hacking and defense.", link: "#" }
+      ];
+
+      aboutText = savedAbout || "I’m Darlington Tech, a web & app developer passionate about computer science, cybersecurity, and building interactive projects like <strong>Optimus_MD</strong>.";
+      contactEmail = savedEmail || "lildarlyn00@gmail.com";
+      contactPhone = savedPhone || "+254100876884";
+
+      renderProjects();
+      renderAbout();
+      renderContact();
+    }
+
+    function saveData() {
+      localStorage.setItem("projects", JSON.stringify(projects));
+      localStorage.setItem("aboutText", aboutText);
+      localStorage.setItem("contactEmail", contactEmail);
+      localStorage.setItem("contactPhone", contactPhone);
+    }
+
+    function renderProjects() {
+      const list = document.getElementById("projectsList");
+      list.innerHTML = "";
+      projects.forEach((p, index) => {
+        list.innerHTML += `
+          <div class="card">
+            <h3>${p.title}</h3>
+            <p>${p.desc}</p>
+            <a href="${p.link}" target="_blank">View Project</a>
+            <button class="edit-btn hidden" onclick="editProject(${index})">Edit</button>
+            <button class="delete-btn hidden" onclick="deleteProject(${index})">Delete</button>
+          </div>
+        `;
+      });
+    }
+
+    function saveProject() {
+      const title = document.getElementById("projectTitle").value;
+      const desc = document.getElementById("projectDesc").value;
+      const link = document.getElementById("projectLink").value;
+
+      if (!title || !desc || !link) {
+        alert("Please fill all fields!");
+        return;
+      }
+
+      if (editIndex !== null) {
+        projects[editIndex] = { title, desc, link };
+        editIndex = null;
+      } else {
+        projects.push({ title, desc, link });
+      }
+
+      saveData();
+      renderProjects();
+      showAdminControls();
+
+      document.getElementById("projectTitle").value = "";
+      document.getElementById("projectDesc").value = "";
+      document.getElementById("projectLink").value = "";
+    }
+
+    function editProject(index) {
+      const p = projects[index];
+      document.getElementById("projectTitle").value = p.title;
+      document.getElementById("projectDesc").value = p.desc;
+      document.getElementById("projectLink").value = p.link;
+      editIndex = index;
+    }
+
+    function deleteProject(index) {
+      if (confirm("Are you sure you want to delete this project?")) {
+        projects.splice(index, 1);
+        saveData();
+        renderProjects();
+        showAdminControls();
+      }
+    }
+
+    function loginAdmin() {
+      const pass = document.getElementById("adminPass").value;
+      if (pass === ADMIN_PASSWORD) {
+        document.getElementById("adminLogin").classList.add("hidden");
+        document.getElementById("adminPanel").classList.remove("hidden");
+        showAdminControls();
+
+        document.getElementById("aboutText").value = aboutText;
+        document.getElementById("contactEmail").value = contactEmail;
+        document.getElementById("contactPhone").value = contactPhone;
+      } else {
+        alert("Wrong password!");
+      }
+    }
+
+    function showAdminControls() {
+      document.querySelectorAll(".edit-btn, .delete-btn").forEach(btn => {
+        btn.classList.remove("hidden");
+      });
+    }
+
+    function saveAbout() {
+      aboutText = document.getElementById("aboutText").value;
+      saveData();
+      renderAbout();
+      alert("About Me updated!");
+    }
+
+    function renderAbout() {
+      document.getElementById("aboutContent").innerHTML = aboutText;
+    }
+
+    function saveContact() {
+      contactEmail = document.getElementById("contactEmail").value;
+      contactPhone = document.getElementById("contactPhone").value;
+      saveData();
+      renderContact();
+      alert("Contact info updated!");
+    }
+
+    function renderContact() {
+      document.getElementById("contactEmailDisplay").innerText = contactEmail;
+      document.getElementById("contactEmailDisplay").href = "mailto:" + contactEmail;
+      document.getElementById("contactPhoneDisplay").innerText = contactPhone;
+    }
+
+    function exportData() {
+      const data = { projects, aboutText, contactEmail, contactPhone };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "optimus_backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          projects = data.projects || [];
+          aboutText = data.aboutText || "";
+          contactEmail = data.contactEmail || "";
+          contactPhone = data.contactPhone || "";
+
+          saveData();
+          renderProjects();
+          renderAbout();
+          renderContact();
+
+          alert("✅ Data imported successfully!");
+        } catch (err) {
+          alert("❌ Invalid JSON file!");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
